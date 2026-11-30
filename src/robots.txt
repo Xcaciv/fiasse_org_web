@@ -1,4 +1,4 @@
-# robots.txt for https://fiasse.org/
+# robots.txt for https://owaspfiasse.org/
 # OWASP FIASSE: Framework for Integrating Application Security into Software Engineering
 # Content is shared under CC BY-SA 4.0. Search indexing, AI input, and AI training
 # are explicitly permitted via the Content-Signal directive (contentsignals.org).
@@ -13,4 +13,4 @@ Allow: /
 # Azure Functions backend for the home page message widget; not content.
 Disallow: /api/
 
-Sitemap: https://fiasse.org/sitemap.xml
+Sitemap: https://owaspfiasse.org/sitemap.xml

@@ -31,6 +31,12 @@ This file is the working memory for the repository. Keep it aligned with [readme
 - Run the site locally with `npm start`.
 - The site is served from `src/` on port `8000` by default.
 
+## Canonical Domain
+
+- The canonical origin is `https://owaspfiasse.org` (apex, HTTPS, no `www`). Use it for every absolute URL: `og:url`, `og:image`, `twitter:image`, `rel="canonical"`, `sitemap.xml`, `robots.txt`, `llms.txt`, and `docs/llms.txt`.
+- `fiasse.org`, `www.*`, and the `*.azurestaticapps.net` host must 301 to the canonical origin. That redirect is configured in Azure, not in this repo.
+- Every HTML page carries `<link rel="canonical">` and a matching `og:url` with its own absolute URL. Directory pages use the trailing-slash form (`/`, `/assess/`).
+
 ## Notes For Future Edits
 
 - Add durable terminology decisions here when they affect multiple files.

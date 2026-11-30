@@ -52,7 +52,7 @@ function validateUrl(url) {
         }
         
         // Domain validation (optional - add your allowed domains)
-        const allowedDomains = ['localhost', 'your-domain.com', 'fiasse.org'];
+        const allowedDomains = ['localhost', 'owaspfiasse.org', 'fiasse.org'];
         // Uncomment the following lines if you want to restrict domains:
         // if (!allowedDomains.some(domain => parsedUrl.hostname === domain || parsedUrl.hostname.endsWith('.' + domain))) {
         //     return { isValid: false, error: 'Domain not allowed' };

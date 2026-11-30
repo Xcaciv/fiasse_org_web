@@ -49,7 +49,7 @@ To help development teams **resiliently add computing value**: deliver useful ca
 
 ### The Quality-Security Relationship
 
-Security cannot exceed software quality. ISO/IEC 5055 codifies this: it defines security as one of four structural quality characteristics measurable directly from source code, alongside reliability, performance efficiency, and maintainability. The qualities that make software easy to understand, change, test, and observe are the same qualities that make it possible to secure. Where those qualities are absent, security expertise runs into a hard ceiling. Every security intervention downstream of the code is bounded by what the code itself makes possible.
+Security cannot exceed software quality. The qualities that make software easy to understand, change, test, and observe are the same qualities that make it possible to secure. Where those qualities are absent, security expertise runs into a hard ceiling. Every security intervention downstream of the code is bounded by what the code itself makes possible.
 
 FIASSE is not quality rebranded. Quality is necessary but not sufficient: it sets the ceiling, not the level reached beneath it. Maintainable code can still expose data, trust unauthenticated input, or fail open. FIASSE adds the security-specific intent that quality engineering does not carry on its own: SSEM's Trustworthiness (Confidentiality, Accountability, Authenticity) and Reliability (Availability, Integrity, Resilience) attributes, principles applied at trust boundaries (the Boundary Control Principle, Canonical Input Handling), and security expectations captured as requirements (Security Features, Threat Scenarios, Security Acceptance Criteria) before implementation.
 

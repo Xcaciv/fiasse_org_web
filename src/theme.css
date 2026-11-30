@@ -385,6 +385,26 @@ code, pre, kbd, .font-mono {
     transition: background 0.15s ease, box-shadow 0.15s ease;
 }
 .btn-gh:hover { background: var(--border-accent-soft); box-shadow: 0 0 16px -6px var(--glow-accent); }
+.btn-assess {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--accent); color: var(--accent-contrast); border: 1px solid var(--accent);
+    border-radius: 2px;
+    font-family: var(--font-heading); font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.45rem 0.85rem; margin-left: 0.5rem; cursor: pointer;
+    box-shadow: 0 0 18px -6px var(--glow-accent);
+    transition: background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.btn-assess:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--accent-contrast); box-shadow: 0 0 26px -4px var(--glow-accent); }
+
+/* Header nav tiers: the full row needs ~1600px. Below that, drop the Docs link
+   and shorten the assessment label. Each page collapses to its Menu button
+   at max-width 1279px. */
+.assess-short { display: none; }
+@media (max-width: 1599px) {
+    .topnav-docs, .assess-long { display: none; }
+    .assess-short { display: inline; }
+}
 
 /* Eyebrow rows: // [LABEL] */
 .eyebrow-row { display: flex; align-items: center; gap: 0.7rem; font-family: var(--font-mono); margin-bottom: 1rem; }

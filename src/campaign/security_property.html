@@ -70,19 +70,9 @@ header.topbar {
     box-shadow: 0 4px 30px -18px var(--glow-accent);
 }
 .brand:hover { color: inherit; }
+header.topbar .wrap { max-width: 96rem; }
 .topnav .theme-toggle { margin-left: 0.5rem; }
 .btn-gh:hover { color: var(--accent); }
-.btn-assess {
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    background: var(--accent); color: var(--accent-contrast); border: 1px solid var(--accent);
-    border-radius: 2px;
-    font-family: var(--font-heading); font-size: 0.72rem; font-weight: 600;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 0.45rem 0.85rem; margin-left: 0.5rem; cursor: pointer;
-    box-shadow: 0 0 18px -6px var(--glow-accent);
-    transition: background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-}
-.btn-assess:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--accent-contrast); box-shadow: 0 0 26px -4px var(--glow-accent); }
 
 .menu-btn {
     display: none; margin-left: auto;
@@ -208,7 +198,7 @@ footer li a:hover { color: var(--accent); }
     .fgrid { grid-template-columns: 1fr 1fr; }
     .cta-row .btn-primary, .cta-row .btn-secondary { width: 100%; text-align: center; }
 }
-@media (max-width: 768px) {
+@media (max-width: 1279px) {
     .topnav { display: none; }
     .menu-btn { display: inline-block; }
 }
@@ -241,7 +231,8 @@ footer li a:hover { color: var(--accent); }
                 <a href="/#adoption" class="topnav-link">Adoption</a>
                 <a href="/#resources" class="topnav-link">Resources</a>
                 <a href="/#contributing" class="topnav-link">Contributing</a>
-                <a href="/assess/" class="btn-assess">Assess your codebase</a>
+                <a href="/docs/" class="topnav-link topnav-docs">Docs</a>
+                <a href="/assess/" class="btn-assess"><span class="assess-long">Assess your codebase</span><span class="assess-short">Assess</span></a>
                 <a href="https://github.com/OWASP/FIASSE" target="_blank" rel="noopener" class="btn-gh">GitHub <span aria-hidden="true">↗</span></a>
                 <button onclick="toggleTheme()" class="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
                     <svg class="theme-toggle-moon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -263,6 +254,7 @@ footer li a:hover { color: var(--accent); }
         <a href="/#adoption">Adoption</a>
         <a href="/#resources">Resources</a>
         <a href="/#contributing">Contributing</a>
+        <a href="/docs/">Docs</a>
         <a href="/assess/">Assess your codebase</a>
         <a href="https://github.com/OWASP/FIASSE" target="_blank" rel="noopener">GitHub ↗</a>
         <button onclick="toggleTheme()" class="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
@@ -281,7 +273,7 @@ footer li a:hover { color: var(--accent); }
     <p class="lede">States expire. New CVEs, new techniques, and new dependencies arrive with zero commits required. <b>Securability</b> is the engineering property that lets software absorb tomorrow's threats at the speed of ordinary development. FIASSE is the framework for building it, for the engineers writing your code and for the agents writing more of it.</p>
     <div class="cta-row">
       <a class="btn-primary" href="/assess/">How securable is your codebase? (2 min)</a>
-      <a class="btn-secondary" href="https://github.com/OWASP/FIASSE/blob/main/docs/securable_framework.md" target="_blank" rel="noopener">Read the framework (20 min)</a>
+      <a class="btn-secondary" href="https://github.com/OWASP/FIASSE/blob/v1.3.0/docs/securable_framework.md" target="_blank" rel="noopener">Read the framework (20 min)</a>
       <a class="btn-secondary" href="/#resources">Give your agent securability</a>
     </div>
   </div>
@@ -298,7 +290,7 @@ footer li a:hover { color: var(--accent); }
     <div class="card quote">
       <p class="q">"Security cannot exceed software quality. Every security intervention downstream of the code is bounded by what the code itself makes possible."</p>
       <div class="who">FIASSE §2.4, after McGraw (2006). The ceiling is set by the code, not by the security function.</div>
-      <div class="cites"><span class="chip-sm">ISO/IEC 25010</span><span class="chip-sm">ISO/IEC 5055</span><span class="chip-sm">Saltzer &amp; Schroeder 1975</span><span class="chip-sm">Shin et al. 2011</span><span class="chip-sm">Kalman 1960</span><span class="chip-sm">CISA Secure by Design</span><a class="chip-sm" href="https://github.com/OWASP/FIASSE/blob/main/docs/securable_framework.md#10-references" target="_blank" rel="noopener">All references ↗</a></div>
+      <div class="cites"><span class="chip-sm">ISO/IEC 25010</span><span class="chip-sm">ISO/IEC 5055</span><span class="chip-sm">Saltzer &amp; Schroeder 1975</span><span class="chip-sm">Shin et al. 2011</span><span class="chip-sm">Kalman 1960</span><span class="chip-sm">CISA Secure by Design</span><a class="chip-sm" href="https://github.com/OWASP/FIASSE/blob/v1.3.0/docs/securable_framework.md#10-references" target="_blank" rel="noopener">All references ↗</a></div>
     </div>
   </div>
 </section>
@@ -392,7 +384,7 @@ footer li a:hover { color: var(--accent); }
         <div class="dots"><span style="background:var(--accent-tertiary)"></span><span style="background:var(--accent)"></span><span style="background:var(--accent-secondary)"></span></div>
         <p class="footer-desc">There is no static state of secure. Securability begins with the next line of code written or generated. Start there.</p>
       </div>
-      <div><h4>Framework</h4><ul><li><a href="https://github.com/OWASP/FIASSE/blob/v1.3.0/docs/securable_framework.md" target="_blank" rel="noopener">The document (v1.3.0)</a></li><li><a href="/#corevalues">Values</a></li><li><a href="/#ssem">SSEM model</a></li><li><a href="/docs/llms.txt">Framework docs index (v1.3.0 mirror)</a></li></ul></div>
+      <div><h4>Framework</h4><ul><li><a href="https://github.com/OWASP/FIASSE/blob/v1.3.0/docs/securable_framework.md" target="_blank" rel="noopener">The document (v1.3.0)</a></li><li><a href="/#corevalues">Values</a></li><li><a href="/#ssem">SSEM model</a></li><li><a href="/docs/">Framework docs (v1.3.0)</a></li></ul></div>
       <div><h4>Practice</h4><ul><li><a href="/assess/">Self-assessment</a></li><li><a href="/#resources">Agent plugins</a></li><li><a href="/#adoption">Adoption path</a></li><li><a href="/#adoption/anti-patterns">Anti-patterns</a></li></ul></div>
       <div><h4>Community</h4><ul><li><a href="https://github.com/OWASP/FIASSE" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://owasp.org/slack/invite" target="_blank" rel="noopener">Slack #project-fiasse</a></li><li><a href="/#contributing">Contributing</a></li><li><a href="https://github.com/OWASP/FIASSE/discussions" target="_blank" rel="noopener">Request a chapter talk</a></li></ul></div>
     </div>

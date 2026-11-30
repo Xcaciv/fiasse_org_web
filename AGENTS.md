@@ -39,7 +39,8 @@ This file is the working memory for the repository. Keep it aligned with [readme
 ## Framework Version Alignment
 
 - The site, the `/docs/` mirror, and the agent skills under `src/.well-known/agent-skills/` reflect FIASSE v1.3.0 (`https://github.com/OWASP/FIASSE/tree/v1.3.0`).
-- The `/docs/` mirror is the `docs/framework` section split from that tag, plus a site-specific `docs/llms.txt` with descriptions. Regenerate it with `scripts/fetch-framework-docs.py <tag> src/docs` when a new release is adopted, then update the index, version strings, and skill section references.
+- The `/docs/` mirror is the `docs/framework` section split from that tag, plus a site-specific `docs/llms.txt` with descriptions. Regenerate it with `scripts/fetch-framework-docs.py <tag> src/docs` when a new release is adopted, then update the index, version strings, and skill section references. The fetch script deletes the output directory, so restore `src/docs/llms.txt` afterwards.
+- `src/docs/index.html` is generated from `src/docs/llms.txt` by `python scripts/generate-docs-index.py`. Rerun it after any change to `src/docs/llms.txt` or a release bump. Do not edit the HTML by hand.
 - Version strings to update together on a release bump: the header badge and footer in `src/index.html`, the framework version stat tile, `src/llms.txt`, `src/campaign/security_property.html`, the three `SKILL.md` files and their references, `src/.well-known/agent-skills/index.json` (descriptions and sha256 digests of each `SKILL.md`), and `DEFAULT_TAG` in the fetch script.
 
 ## Terminology Decisions (v1.3.0)

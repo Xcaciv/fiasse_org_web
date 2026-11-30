@@ -87,5 +87,5 @@ These files mirror the `docs/framework` section split of the FIASSE v1.3.0 relea
 - [Code Application Index](./code-index.md): Separates the sections that apply directly to code from the process, role, and adoption sections. For agents writing, generating, or reviewing code.
 
 ## Optional
-- [Web Site](https://fiasse.org/): The human-facing site.
+- [Web Site](https://owaspfiasse.org/): The human-facing site.
 - [OWASP Project Page](https://owasp.org/www-project-fiasse/): The official OWASP project page.

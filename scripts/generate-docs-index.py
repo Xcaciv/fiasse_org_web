@@ -138,7 +138,9 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="description" content="Section-by-section index of the OWASP FIASSE {tag} framework document: foundational principles, the SSEM model, practical guidance, process integration, anti-patterns, roles, and adoption.">
 <meta property="og:title" content="FIASSE {tag} Documentation">
 <meta property="og:description" content="Section-by-section index of the OWASP FIASSE {tag} framework document.">
-<meta property="og:image" content="https://fiasse.org/img/fiasse_site_sm.png">
+<meta property="og:image" content="https://owaspfiasse.org/img/fiasse_site_sm.png">
+<link rel="canonical" href="https://owaspfiasse.org/docs/">
+<meta property="og:url" content="https://owaspfiasse.org/docs/">
 <meta property="og:image:alt" content="OWASP FIASSE Logo">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OWASP FIASSE">

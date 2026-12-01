@@ -324,6 +324,11 @@ code, pre, kbd, .font-mono {
 .mobile-menu.open {
     display: block;
     top: 72px;
+    /* Keep every item reachable on short viewports: cap to the space below the header and scroll. */
+    max-height: calc(100vh - 72px);
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 /* Theme toggle button */

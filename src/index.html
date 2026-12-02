@@ -48,6 +48,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/theme.css">
+    <script src="/nav.js" defer></script>
     <style>
 
         /* Retarget Tailwind utility classes used heavily in markup to theme
@@ -894,9 +895,9 @@
             .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
             .trio-grid, .degraded-cols { grid-template-columns: 1fr; }
         }
-        /* Header nav: collapse to the Menu button before the row overflows (tiers in theme.css). */
+        /* Header nav: collapse to the Menu button before the row overflows. */
         .menu-wrap { display: none; margin-left: auto; }
-        @media (max-width: 1279px) {
+        @media (max-width: 959px) {
             .topnav { display: none; }
             .menu-wrap { display: block; }
         }
@@ -925,16 +926,21 @@
                 </button>
 
                 <nav class="topnav" aria-label="Primary">
-                    <button onclick="showPage('project')" id="nav-project" class="topnav-link active">Project</button>
+                    <div class="nav-group">
+                        <button onclick="showPage('project')" id="nav-project" class="topnav-link active">Project</button>
+                        <button type="button" class="nav-caret" aria-expanded="false" aria-controls="nav-sub-project" aria-label="More Project sections"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+                        <div class="nav-sub" id="nav-sub-project">
+                            <button onclick="showPage('corevalues')" id="nav-corevalues" class="topnav-link">Core Values</button>
+                            <button onclick="showPage('tenets')" id="nav-tenets" class="topnav-link">Tenets</button>
+                            <button onclick="showPage('adoption')" id="nav-adoption" class="topnav-link">Adoption</button>
+                            <button onclick="showPage('resources')" id="nav-resources" class="topnav-link">Resources</button>
+                            <button onclick="showPage('contributing')" id="nav-contributing" class="topnav-link">Contributing</button>
+                        </div>
+                    </div>
                     <button onclick="showPage('ssem')" id="nav-ssem" class="topnav-link">SSEM</button>
-                    <button onclick="showPage('corevalues')" id="nav-corevalues" class="topnav-link">Core Values</button>
-                    <button onclick="showPage('tenets')" id="nav-tenets" class="topnav-link">Tenets</button>
                     <button onclick="showPage('process')" id="nav-process" class="topnav-link">Process</button>
-                    <button onclick="showPage('adoption')" id="nav-adoption" class="topnav-link">Adoption</button>
-                    <button onclick="showPage('resources')" id="nav-resources" class="topnav-link">Resources</button>
-                    <button onclick="showPage('contributing')" id="nav-contributing" class="topnav-link">Contributing</button>
-                    <a href="/docs/" class="topnav-link topnav-docs">Docs</a>
-                    <a href="/assess/" class="btn-assess"><span class="assess-long">Assess your codebase</span><span class="assess-short">Assess</span></a>
+                    <a href="/docs/" class="topnav-link">Docs</a>
+                    <a href="/assess/" class="btn-assess">Assess your codebase</a>
                     <a href="https://github.com/OWASP/FIASSE" target="_blank" rel="noopener" class="btn-gh">GitHub <span aria-hidden="true">↗</span></a>
                     <button onclick="toggleTheme()" class="theme-toggle ml-2" aria-label="Toggle color theme" title="Toggle theme">
                         <svg class="theme-toggle-moon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -952,13 +958,13 @@
         <div id="mobile-menu" class="mobile-menu">
             <div class="flex flex-col space-y-2">
                 <button onclick="showPage('project'); toggleMobileMenu()" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">Project</button>
+                <button onclick="showPage('corevalues'); toggleMobileMenu()" class="btn-ghost mobile-sub px-4 py-2 rounded-lg font-medium text-left">Core Values</button>
+                <button onclick="showPage('tenets'); toggleMobileMenu()" class="btn-ghost mobile-sub px-4 py-2 rounded-lg font-medium text-left">Tenets</button>
+                <button onclick="showPage('adoption'); toggleMobileMenu()" class="btn-ghost mobile-sub px-4 py-2 rounded-lg font-medium text-left">Adoption</button>
+                <button onclick="showPage('resources'); toggleMobileMenu()" class="btn-ghost mobile-sub px-4 py-2 rounded-lg font-medium text-left">Resources</button>
+                <button onclick="showPage('contributing'); toggleMobileMenu()" class="btn-ghost mobile-sub px-4 py-2 rounded-lg font-medium text-left">Contributing</button>
                 <button onclick="showPage('ssem'); toggleMobileMenu()" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">SSEM</button>
-                <button onclick="showPage('corevalues'); toggleMobileMenu()" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">Core Values</button>
-                <button onclick="showPage('tenets'); toggleMobileMenu()" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">Tenets</button>
                 <button onclick="showPage('process'); toggleMobileMenu()" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">Process</button>
-                <button onclick="showPage('adoption'); toggleMobileMenu()" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">Adoption</button>
-                <button onclick="showPage('resources'); toggleMobileMenu()" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">Resources</button>
-                <button onclick="showPage('contributing'); toggleMobileMenu()" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">Contributing</button>
                 <a href="/docs/" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">Docs</a>
                 <a href="/assess/" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">Assess your codebase</a>
                 <a href="https://github.com/OWASP/FIASSE" target="_blank" rel="noopener" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">GitHub ↗</a>

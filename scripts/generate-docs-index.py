@@ -151,6 +151,7 @@ TEMPLATE = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="/theme.css">
+<script src="/nav.js" defer></script>
 <style>
 /* Page-specific styles. Tokens, buttons, and top-bar chrome come from /theme.css. */
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
@@ -232,7 +233,7 @@ footer .wrap {{ display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-cont
     .layout {{ grid-template-columns: 1fr; }}
     .toc {{ position: static; }}
 }}
-@media (max-width: 1279px) {{
+@media (max-width: 959px) {{
     .topnav {{ display: none; }}
     .menu-btn {{ display: inline-block; }}
 }}
@@ -259,16 +260,21 @@ footer .wrap {{ display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-cont
             </a>
 
             <nav class="topnav" aria-label="Primary">
-                <a href="/#project" class="topnav-link">Project</a>
+                <div class="nav-group">
+                    <a href="/#project" class="topnav-link">Project</a>
+                    <button type="button" class="nav-caret" aria-expanded="false" aria-controls="nav-sub-project" aria-label="More Project sections"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+                    <div class="nav-sub" id="nav-sub-project">
+                        <a href="/#corevalues" class="topnav-link">Core Values</a>
+                        <a href="/#tenets" class="topnav-link">Tenets</a>
+                        <a href="/#adoption" class="topnav-link">Adoption</a>
+                        <a href="/#resources" class="topnav-link">Resources</a>
+                        <a href="/#contributing" class="topnav-link">Contributing</a>
+                    </div>
+                </div>
                 <a href="/#ssem" class="topnav-link">SSEM</a>
-                <a href="/#corevalues" class="topnav-link">Core Values</a>
-                <a href="/#tenets" class="topnav-link">Tenets</a>
                 <a href="/#process" class="topnav-link">Process</a>
-                <a href="/#adoption" class="topnav-link">Adoption</a>
-                <a href="/#resources" class="topnav-link">Resources</a>
-                <a href="/#contributing" class="topnav-link">Contributing</a>
-                <a href="/docs/" class="topnav-link topnav-docs active" aria-current="page">Docs</a>
-                <a href="/assess/" class="btn-assess"><span class="assess-long">Assess your codebase</span><span class="assess-short">Assess</span></a>
+                <a href="/docs/" class="topnav-link active" aria-current="page">Docs</a>
+                <a href="/assess/" class="btn-assess">Assess your codebase</a>
                 <a href="https://github.com/OWASP/FIASSE" target="_blank" rel="noopener" class="btn-gh">GitHub <span aria-hidden="true">↗</span></a>
                 <button onclick="toggleTheme()" class="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
                     <svg class="theme-toggle-moon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -282,13 +288,13 @@ footer .wrap {{ display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-cont
 
     <div id="mobile-menu" class="mobile-menu">
         <a href="/#project">Project</a>
+        <a href="/#corevalues" class="mobile-sub">Core Values</a>
+        <a href="/#tenets" class="mobile-sub">Tenets</a>
+        <a href="/#adoption" class="mobile-sub">Adoption</a>
+        <a href="/#resources" class="mobile-sub">Resources</a>
+        <a href="/#contributing" class="mobile-sub">Contributing</a>
         <a href="/#ssem">SSEM</a>
-        <a href="/#corevalues">Core Values</a>
-        <a href="/#tenets">Tenets</a>
         <a href="/#process">Process</a>
-        <a href="/#adoption">Adoption</a>
-        <a href="/#resources">Resources</a>
-        <a href="/#contributing">Contributing</a>
         <a href="/docs/" aria-current="page">Docs</a>
         <a href="/assess/">Assess your codebase</a>
         <a href="https://github.com/OWASP/FIASSE" target="_blank" rel="noopener">GitHub ↗</a>

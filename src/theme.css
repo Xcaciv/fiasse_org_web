@@ -324,6 +324,11 @@ code, pre, kbd, .font-mono {
 .mobile-menu.open {
     display: block;
     top: 72px;
+    /* Keep every item reachable on short viewports: cap to the space below the header and scroll. */
+    max-height: calc(100vh - 72px);
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 /* Theme toggle button */
@@ -385,6 +390,46 @@ code, pre, kbd, .font-mono {
     transition: background 0.15s ease, box-shadow 0.15s ease;
 }
 .btn-gh:hover { background: var(--border-accent-soft); box-shadow: 0 0 16px -6px var(--glow-accent); }
+.btn-assess {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--accent); color: var(--accent-contrast); border: 1px solid var(--accent);
+    border-radius: 2px;
+    font-family: var(--font-heading); font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.45rem 0.85rem; margin-left: 0.5rem; cursor: pointer;
+    box-shadow: 0 0 18px -6px var(--glow-accent);
+    transition: background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.btn-assess:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--accent-contrast); box-shadow: 0 0 26px -4px var(--glow-accent); }
+
+/* Header dropdown (Project submenu). Behavior lives in /nav.js.
+   Each page collapses the top nav to its Menu button at max-width 959px. */
+.topnav-link, .btn-assess, .btn-gh { white-space: nowrap; }
+.nav-group { position: relative; display: inline-flex; align-items: center; }
+.nav-group > .topnav-link { padding-right: 0.2rem; }
+.nav-caret {
+    background: none; border: none; cursor: pointer;
+    color: var(--tab-button-text); padding: 0.5rem 0.45rem 0.5rem 0.15rem;
+    display: inline-flex; align-items: center;
+}
+.nav-caret svg { width: 0.75rem; height: 0.75rem; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform 0.15s ease; }
+.nav-caret:hover { color: var(--accent-hover); }
+.nav-group.open .nav-caret svg { transform: rotate(180deg); }
+.nav-group:has(.nav-sub .active) > .topnav-link { color: var(--accent); text-shadow: 0 0 10px var(--glow-accent); }
+.nav-sub {
+    display: none; position: absolute; top: 100%; left: 0; z-index: 60;
+    min-width: 13rem; padding: 0.4rem 0;
+    background: var(--bg-elev-solid);
+    border: 1px solid var(--border-accent);
+    box-shadow: 0 12px 30px -18px var(--glow-accent);
+}
+.nav-group.open .nav-sub { display: block; }
+@media (hover: hover) {
+    .nav-group:hover .nav-sub { display: block; }
+}
+.nav-sub .topnav-link { display: block; width: 100%; text-align: left; padding: 0.6rem 1rem; white-space: nowrap; }
+.nav-sub .topnav-link:hover { background: var(--border-accent-soft); }
+.mobile-menu .mobile-sub { padding-left: 2rem; }
 
 /* Eyebrow rows: // [LABEL] */
 .eyebrow-row { display: flex; align-items: center; gap: 0.7rem; font-family: var(--font-mono); margin-bottom: 1rem; }

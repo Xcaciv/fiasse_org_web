@@ -48,6 +48,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/theme.css">
+    <script src="/nav.js" defer></script>
     <style>
 
         /* Retarget Tailwind utility classes used heavily in markup to theme
@@ -620,6 +621,12 @@
         @keyframes cursor-blink { 50% { opacity: 0; } }
         .hero-note { font-family: var(--font-mono); font-size: 0.8rem; font-style: italic; color: var(--text-muted); line-height: 1.7; margin-top: 1.2rem; max-width: 34rem; }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.8rem; }
+        .assess-callout { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; row-gap: 0.2rem; align-items: center; margin-top: 1.4rem; max-width: 34rem; padding: 0.9rem 1.1rem; background: var(--bg-elev); border: 1px solid var(--border-accent-soft); border-left: 3px solid var(--accent); text-decoration: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+        .assess-callout:hover { border-color: var(--accent); box-shadow: 0 0 22px -8px var(--glow-accent); }
+        .assess-callout-label { grid-column: 1; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+        .assess-callout-title { grid-column: 1; font-family: var(--font-heading); font-weight: 600; font-size: 1.05rem; color: var(--text-base); }
+        .assess-callout-meta { grid-column: 1; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
+        .assess-callout-go { grid-column: 2; grid-row: 1 / span 3; font-family: var(--font-heading); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
 
         /* SSEM core model panel */
         .model-panel { background: var(--bg-elev); border: 1px solid var(--border-accent); padding: 1.4rem 1.6rem; backdrop-filter: blur(6px); box-shadow: 0 0 42px -22px var(--glow-accent); }
@@ -888,6 +895,12 @@
             .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
             .trio-grid, .degraded-cols { grid-template-columns: 1fr; }
         }
+        /* Header nav: collapse to the Menu button before the row overflows. */
+        .menu-wrap { display: none; margin-left: auto; }
+        @media (max-width: 959px) {
+            .topnav { display: none; }
+            .menu-wrap { display: block; }
+        }
         @media (max-width: 768px) {
             .topnav { display: none; }
             .value-grid, .tenet-grid, .indicator-grid, .role-grid, .res-link-grid, .mini-grid, .exp-grid { grid-template-columns: 1fr; }
@@ -913,14 +926,21 @@
                 </button>
 
                 <nav class="topnav" aria-label="Primary">
-                    <button onclick="showPage('project')" id="nav-project" class="topnav-link active">Project</button>
+                    <div class="nav-group">
+                        <button onclick="showPage('project')" id="nav-project" class="topnav-link active">Project</button>
+                        <button type="button" class="nav-caret" aria-expanded="false" aria-controls="nav-sub-project" aria-label="More Project sections"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+                        <div class="nav-sub" id="nav-sub-project">
+                            <button onclick="showPage('corevalues')" id="nav-corevalues" class="topnav-link">Core Values</button>
+                            <button onclick="showPage('tenets')" id="nav-tenets" class="topnav-link">Tenets</button>
+                            <button onclick="showPage('adoption')" id="nav-adoption" class="topnav-link">Adoption</button>
+                            <button onclick="showPage('resources')" id="nav-resources" class="topnav-link">Resources</button>
+                            <button onclick="showPage('contributing')" id="nav-contributing" class="topnav-link">Contributing</button>
+                        </div>
+                    </div>
                     <button onclick="showPage('ssem')" id="nav-ssem" class="topnav-link">SSEM</button>
-                    <button onclick="showPage('corevalues')" id="nav-corevalues" class="topnav-link">Core Values</button>
-                    <button onclick="showPage('tenets')" id="nav-tenets" class="topnav-link">Tenets</button>
                     <button onclick="showPage('process')" id="nav-process" class="topnav-link">Process</button>
-                    <button onclick="showPage('adoption')" id="nav-adoption" class="topnav-link">Adoption</button>
-                    <button onclick="showPage('resources')" id="nav-resources" class="topnav-link">Resources</button>
-                    <button onclick="showPage('contributing')" id="nav-contributing" class="topnav-link">Contributing</button>
+                    <a href="/docs/" class="topnav-link">Docs</a>
+                    <a href="/assess/" class="btn-assess">Assess your codebase</a>
                     <a href="https://github.com/OWASP/FIASSE" target="_blank" rel="noopener" class="btn-gh">GitHub <span aria-hidden="true">↗</span></a>
                     <button onclick="toggleTheme()" class="theme-toggle ml-2" aria-label="Toggle color theme" title="Toggle theme">
                         <svg class="theme-toggle-moon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -928,7 +948,7 @@
                     </button>
                 </nav>
 
-                <div class="md:hidden" style="margin-left:auto;">
+                <div class="menu-wrap">
                     <button onclick="toggleMobileMenu()" class="btn-ghost px-3 py-2 rounded-lg">Menu</button>
                 </div>
             </div>
@@ -938,13 +958,15 @@
         <div id="mobile-menu" class="mobile-menu">
             <div class="flex flex-col space-y-2">
                 <button onclick="showPage('project'); toggleMobileMenu()" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">Project</button>
+                <button onclick="showPage('corevalues'); toggleMobileMenu()" class="btn-ghost mobile-sub px-4 py-2 rounded-lg font-medium text-left">Core Values</button>
+                <button onclick="showPage('tenets'); toggleMobileMenu()" class="btn-ghost mobile-sub px-4 py-2 rounded-lg font-medium text-left">Tenets</button>
+                <button onclick="showPage('adoption'); toggleMobileMenu()" class="btn-ghost mobile-sub px-4 py-2 rounded-lg font-medium text-left">Adoption</button>
+                <button onclick="showPage('resources'); toggleMobileMenu()" class="btn-ghost mobile-sub px-4 py-2 rounded-lg font-medium text-left">Resources</button>
+                <button onclick="showPage('contributing'); toggleMobileMenu()" class="btn-ghost mobile-sub px-4 py-2 rounded-lg font-medium text-left">Contributing</button>
                 <button onclick="showPage('ssem'); toggleMobileMenu()" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">SSEM</button>
-                <button onclick="showPage('corevalues'); toggleMobileMenu()" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">Core Values</button>
-                <button onclick="showPage('tenets'); toggleMobileMenu()" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">Tenets</button>
                 <button onclick="showPage('process'); toggleMobileMenu()" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">Process</button>
-                <button onclick="showPage('adoption'); toggleMobileMenu()" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">Adoption</button>
-                <button onclick="showPage('resources'); toggleMobileMenu()" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">Resources</button>
-                <button onclick="showPage('contributing'); toggleMobileMenu()" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">Contributing</button>
+                <a href="/docs/" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">Docs</a>
+                <a href="/assess/" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">Assess your codebase</a>
                 <a href="https://github.com/OWASP/FIASSE" target="_blank" rel="noopener" class="btn-ghost px-4 py-2 rounded-lg font-medium text-left">GitHub ↗</a>
                 <button onclick="toggleTheme()" class="theme-toggle mt-2 self-start" aria-label="Toggle color theme" title="Toggle theme">
                     <svg class="theme-toggle-moon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -985,8 +1007,14 @@
                         <div class="hero-actions">
                             <button onclick="showPage('ssem')" class="btn-primary px-5 py-3">Explore SSEM →</button>
                             <button onclick="showPage('adoption')" class="btn-secondary px-5 py-3">Get Started</button>
-                            <a href="https://github.com/OWASP/FIASSE/blob/main/docs/securable_framework.md" target="_blank" rel="noopener" class="btn-secondary px-5 py-3" style="display:inline-flex;align-items:center;gap:0.4rem;">Read the Doc ↗</a>
+                            <a href="https://github.com/OWASP/FIASSE/blob/v1.3.0/docs/securable_framework.md" target="_blank" rel="noopener" class="btn-secondary px-5 py-3" style="display:inline-flex;align-items:center;gap:0.4rem;">Read the Doc (v1.3.0) ↗</a>
                         </div>
+                        <a class="assess-callout" href="/assess/">
+                            <span class="assess-callout-label">Self-Assessment</span>
+                            <span class="assess-callout-title">How securable is your codebase?</span>
+                            <span class="assess-callout-meta">12 questions · 2 minutes · no signup · scored against SSEM</span>
+                            <span class="assess-callout-go" aria-hidden="true">Start →</span>
+                        </a>
                     </div>
 
                     <!-- SSEM core model panel -->
@@ -1890,6 +1918,16 @@
                 </div>
 
                 <div class="res-link-grid mt-6">
+                    <a class="res-link" href="/assess/">
+                        <span class="res-link-top"><h3>Securability Self-Assessment</h3><span class="ext text-cyan-400">→</span></span>
+                        <p>Twelve questions scored against the SSEM attributes. Shows where your codebase is weakest and what to read next.</p>
+                        <span class="chip-line"><span class="chip-sm">2 Minutes</span><span class="chip-sm">No Signup</span><span class="chip-sm">SSEM</span></span>
+                    </a>
+                    <a class="res-link" href="/docs/">
+                        <span class="res-link-top"><h3>Framework Documentation (v1.3.0)</h3><span class="ext text-cyan-400">→</span></span>
+                        <p>Every section of the FIASSE v1.3.0 document, indexed by section number, with a code application index for engineers and agents.</p>
+                        <span class="chip-line"><span class="chip-sm">v1.3.0</span><span class="chip-sm">Documentation</span><span class="chip-sm">Markdown</span></span>
+                    </a>
                     <a class="res-link" href="https://github.com/OWASP/FIASSE" target="_blank" rel="noopener">
                         <span class="res-link-top"><h3>GitHub Repository</h3><span class="ext text-green-400">↗</span></span>
                         <p>The framework specification, documentation, prompts, and supporting material.</p>
@@ -2025,6 +2063,9 @@
                 </div>
                 <div>
                     <div class="footer-h">Links</div>
+                    <a class="footer-link" href="/assess/">Self-Assessment</a>
+                    <a class="footer-link" href="/docs/">Framework Docs (v1.3.0)</a>
+                    <a class="footer-link" href="/campaign/security_property.html">Secure Is a State. Securable Is a Property.</a>
                     <a class="footer-link" href="https://owasp.org/www-project-fiasse/" target="_blank" rel="noopener">OWASP Project Page ↗</a>
                     <a class="footer-link" href="https://github.com/OWASP/FIASSE" target="_blank" rel="noopener">GitHub Repository ↗</a>
                     <a class="footer-link" href="https://owasp.org/slack/invite" target="_blank" rel="noopener">OWASP Slack #project-fiasse ↗</a>

@@ -282,6 +282,7 @@
     }
 
     function showIndex(push, hash) {
+        requestSeq++; // Drop any section fetch still in flight.
         current = null;
         readerEl.hidden = true;
         indexEl.hidden = false;
@@ -337,6 +338,29 @@
             });
     }
 
+    // Maps a heading slug from the Abstract's table of contents to the file
+    // that holds that heading. Numbered slugs ("3211-analyzability") resolve
+    // to the longest known section number that prefixes the digits
+    // (S3.2.1). Appendix A lives in the References chapter.
+    function fileForSlug(id) {
+        if (slugToFile[id]) return slugToFile[id];
+        if (/^(appendix-a|a\d)/.test(id)) return knownFile('S10.0.0.md');
+        var m = /^(\d+)-/.exec(id);
+        if (!m) return null;
+        var best = null, bestLen = 0;
+        knownFiles().forEach(function (file) {
+            var digits = stem(file).slice(1).replace(/(\.0)+$/, '').replace(/\./g, '');
+            if (m[1].indexOf(digits) === 0 && digits.length > bestLen) { best = file; bestLen = digits.length; }
+        });
+        return best;
+    }
+
+    function knownFiles() {
+        return sections.map(function (s) { return s.file; }).filter(function (f) { return /^S\d/.test(f); });
+    }
+
+    function knownFile(file) { return knownFiles().indexOf(file) !== -1 ? file : null; }
+
     function routeFromLocation() {
         var s = new URLSearchParams(location.search).get('s');
         var file = s ? s + '.md' : null;
@@ -379,8 +403,9 @@
             local.scrollIntoView();
             return;
         }
-        if (slugToFile[id]) {
-            openSection(slugToFile[id], { push: true, focus: true });
+        var owner = fileForSlug(id);
+        if (owner) {
+            openSection(owner, { push: true, focus: true, hash: '#' + id });
             return;
         }
         if (document.getElementById(id) && indexEl.contains(document.getElementById(id))) {

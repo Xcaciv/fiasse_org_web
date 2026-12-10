@@ -152,6 +152,7 @@ TEMPLATE = """<!DOCTYPE html>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="/theme.css">
 <script src="/nav.js" defer></script>
+<script src="/docs-reader.js" defer></script>
 <style>
 /* Page-specific styles. Tokens, buttons, and top-bar chrome come from /theme.css. */
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
@@ -226,12 +227,44 @@ header.topbar .wrap {{ max-width: 96rem; }}
 .extra b {{ display: block; color: var(--text-base); font-family: var(--font-heading); margin-bottom: 0.3rem; }}
 .extra span {{ color: var(--text-muted); font-size: 0.85rem; line-height: 1.55; }}
 
+[hidden] {{ display: none !important; }}
+.reader {{ padding: 1.5rem 0 1rem; min-width: 0; }}
+.reader-bar {{ display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; padding-bottom: 1rem; border-bottom: 1px solid var(--border-accent-soft); }}
+.reader-status {{ color: var(--text-muted); padding: 2rem 0; }}
+.md {{ color: var(--text-body); line-height: 1.7; font-size: 0.98rem; }}
+.md > :first-child {{ margin-top: 1.5rem; }}
+.md h1, .md h2, .md h3, .md h4, .md h5, .md h6 {{ font-family: var(--font-heading); color: var(--text-base); font-weight: 600; line-height: 1.3; margin: 1.8rem 0 0.7rem; scroll-margin-top: 5rem; }}
+.md h1 {{ font-size: 1.8rem; }} .md h2 {{ font-size: 1.5rem; }} .md h3 {{ font-size: 1.3rem; }}
+.md h4 {{ font-size: 1.12rem; }} .md h5, .md h6 {{ font-size: 1rem; }}
+.md h1:focus, .md h2:focus, .md h3:focus, .md h4:focus {{ outline: none; }}
+.md p, .md ul, .md ol, .md blockquote, .md pre, .md .md-table {{ margin: 0 0 1rem; }}
+.md ul, .md ol {{ padding-left: 1.5rem; }}
+.md li {{ margin: 0.3rem 0; }}
+.md li > ul, .md li > ol {{ margin: 0.3rem 0 0; }}
+.md strong {{ color: var(--text-base); }}
+.md hr {{ border: 0; border-top: 1px solid var(--border-accent-soft); margin: 1.8rem 0; }}
+.md blockquote {{ border-left: 3px solid var(--accent); background: var(--bg-elev); padding: 0.8rem 1rem; }}
+.md blockquote > :last-child {{ margin-bottom: 0; }}
+.md code {{ font-family: var(--font-mono); font-size: 0.86em; background: var(--bg-elev); border: 1px solid var(--border-accent-soft); padding: 0.05rem 0.3rem; border-radius: 2px; }}
+.md pre {{ background: var(--bg-elev-solid); border: 1px solid var(--border-accent-soft); padding: 1rem; overflow-x: auto; }}
+.md pre code {{ background: none; border: 0; padding: 0; font-size: 0.85rem; }}
+.md .md-table {{ overflow-x: auto; }}
+.md table {{ border-collapse: collapse; width: 100%; font-size: 0.9rem; }}
+.md th, .md td {{ border: 1px solid var(--border-accent-soft); padding: 0.5rem 0.7rem; vertical-align: top; text-align: left; }}
+.md th {{ color: var(--text-base); background: var(--bg-elev); font-family: var(--font-heading); }}
+.reader-pager {{ display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--border-accent-soft); }}
+.reader-pager a {{ display: block; border: 1px solid var(--border-accent-soft); padding: 0.8rem 1rem; color: var(--text-base); font-family: var(--font-heading); }}
+.reader-pager a:hover {{ border-color: var(--accent); }}
+.reader-pager .next {{ text-align: right; }}
+.reader-pager small {{ display: block; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.2rem; }}
+
 footer {{ border-top: 1px solid var(--border-accent-soft); padding: 2rem 0 3rem; color: var(--text-muted); font-size: 0.8rem; }}
 footer .wrap {{ display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; }}
 
 @media (max-width: 880px) {{
     .layout {{ grid-template-columns: 1fr; }}
     .toc {{ position: static; }}
+    body.docs-reading .toc {{ display: none; }}
 }}
 @media (max-width: 959px) {{
     .topnav {{ display: none; }}
@@ -327,12 +360,20 @@ footer .wrap {{ display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-cont
 {toc}
       </ol>
     </nav>
-    <div>
+    <div id="docs-index">
 {chapters}
       <div class="extras">
 {extras}
       </div>
     </div>
+    <article id="docs-reader" class="reader" aria-live="polite" hidden>
+      <div class="reader-bar">
+        <a class="reader-back" href="/docs/">← All sections</a>
+        <a class="reader-source" href="/docs/">Download Markdown</a>
+      </div>
+      <div class="reader-body md"></div>
+      <div class="reader-pager-slot"></div>
+    </article>
   </div>
 </main>
 
